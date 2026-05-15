@@ -551,7 +551,7 @@ SWIFT: ${$('#bankSwift').value || 'N/A'}`;
     };
     await html2pdf().set(opt).from(element).save();
 
-    showToast('Invoice emailed & PDF downloaded!', 'success');
+    showToast('Invoice PDF downloaded!', 'success');
   } catch (err) {
     console.error('Email send error:', err);
     showToast('Failed to send. Check console for details.', 'error');
