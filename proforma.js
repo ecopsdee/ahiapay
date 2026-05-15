@@ -353,6 +353,8 @@ function renderPreview() {
 
   const companyName = $('#companyName').value || 'Company Name';
   const companyAddress = ($('#companyAddress').value || 'Company Address\nCity, Country').replace(/\n/g, '<br>');
+  const supplierPhone = $('#supplierPhone').value || '';
+  const supplierEmail = $('#supplierEmail').value || '';
 
   const headerHTML = `
     <div class="inv-header text-header" style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 20px;">
@@ -436,6 +438,8 @@ function renderPreview() {
       <p><strong>BANK SWIFT:</strong> ${bankSwift}</p>
       ${intermediaryBank ? `<p><strong>INTERMEDIARY BANK:</strong> ${intermediaryBank}</p>` : ''}
       ${intermediarySwift ? `<p><strong>SWIFT:</strong>${intermediarySwift}</p>` : ''}
+      ${supplierPhone ? `<p><strong>TEL:</strong> ${supplierPhone}</p>` : ''}
+      ${supplierEmail ? `<p><strong>E-MAIL:</strong> ${supplierEmail}</p>` : ''}
       ${stampHTML}
     </div>
   `;
@@ -476,18 +480,6 @@ async function generatePDF() {
 // Send via Email (EmailJS) — email-only, no download
 // =============================================
 $('#sendBtn').addEventListener('click', async () => {
-  const recipientEmail = $('#recipientEmail').value.trim();
-  if (!recipientEmail) {
-    showToast('Please enter your email address', 'error');
-    return;
-  }
-
-  // Validate email
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
-    showToast('Please enter a valid email address', 'error');
-    return;
-  }
-
   // Check if EmailJS is configured
   if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY') {
     showToast('Email service not yet configured. Please contact the admin.', 'error');
@@ -545,7 +537,7 @@ SWIFT: ${$('#bankSwift').value || 'N/A'}`;
       buyer_name: buyerName,
       invoice_date: invoiceDate,
       total_amount: totalAmount,
-      message: `User Email: ${recipientEmail}\n\n${emailMessage}`,
+      message: emailMessage,
     });
 
     // Download the PDF locally
